@@ -1,27 +1,61 @@
 <!DOCTYPE html>
 <html>
 <head>
-<meta name="google-site-verification" content="v5QfHoNfjIaB7q2G_zYvhY2ISMG8S2rS1XzI2qqcyBg" /> - Free Video Downloader</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DownKar - Video Save Guide Pakistan</title>
 <style>
-body{font-family:Arial;text-align:center;background:#0f0f0f;color:white;padding:20px}
+body{font-family:Arial;text-align:center;background:#000;color:#fff;padding:15px}
 h1{color:#00ff88;font-size:35px}
-.box{background:#1e1e1e;padding:20px;border-radius:15px;max-width:500px;margin:auto}
-input{width:90%;padding:15px;border-radius:10px;border:none;font-size:16px}
-button{background:#00ff88;color:black;padding:15px 30px;border:none;border-radius:10px;font-size:18px;font-weight:bold;margin-top:15px}
-.btn{ background:#333;color:white;padding:10px 15px;border-radius:20px;margin:5px;display:inline-block}
+.box{background:#1e1e1e;padding:20px;border-radius:15px}
+input{width:90%;padding:15px;border-radius:10px;border:none;margin:10px 0}
+button{background:#00ff88;color:black;padding:14px 25px;border:none;border-radius:10px;font-weight:bold}
+.card{background:#222;padding:15px;border-radius:12px;margin-top:15px;text-align:left}
+a{color:#00ff88}
 </style>
 </head>
 <body>
 <h1>DownKar 🇵🇰</h1>
-<p>Free TikTok, YouTube, Facebook & Instagram Video Downloader</p>
+<p>Free TikTok, YouTube, Facebook & Instagram Video Save Guide</p>
+
 <div class="box">
-<div><span class="btn">TikTok</span><span class="btn">YouTube</span><span class="btn">Facebook</span><span class="btn">Instagram</span></div><br>
-<input type="text" placeholder="Yahan Video Link Paste Karo...">
+<h3>1. Video Link Yahan Paste Karo</h3>
+<input id="link" type="text" placeholder="Yahan Video Link Paste Karo">
 <br>
-<button>DOWNLOAD NOW</button>
-<p>No Watermark - 100% Free - HD Quality</p>
+<button onclick="showGuide()">GUIDE DEKHO</button>
+<div id="result"></div>
 </div>
+
+<div class="card">
+<h3>2. Apni Video Yahan Se Download Karo</h3>
+<p>Apni khud ki video select karo aur wapis save karo:</p>
+<input type="file" id="myvideo" accept="video/*">
+<br><br>
+<button onclick="downloadMine()">Meri Video Download Karo</button>
+</div>
+
+<div class="card">
+<h3>Kaise Save Karein? 3 Steps:</h3>
+<p><b>Step 1:</b> TikTok / Facebook kholo</p>
+<p><b>Step 2:</b> Share > Copy Link dabao</p>
+<p><b>Step 3:</b> App me ja ke Save / Download dabao</p>
+<p>Apne dost ki video baghair ijazat ke download na karein.</p>
+</div>
+
 <p>Made in Pakistan ❤️</p>
+
+<script>
+function showGuide(){
+  let l = document.getElementById('link').value;
+  if(!l){ alert('Pehle link paste karo'); return; }
+  document.getElementById('result').innerHTML = '<p style="text-align:left">Link mil gaya ✅<br><br>Ab is video ko save karne ke liye:<br>1. Neeche button se Original App kholo<br>2. Share > Save Video dabao<br><br><a href="'+l+'" target="_blank"><button>Original App Me Kholo</button></a></p>';
+}
+function downloadMine(){
+  let f = document.getElementById('myvideo').files[0];
+  if(!f){ alert('Pehle apni video select karo'); return; }
+  let url = URL.createObjectURL(f);
+  let a = document.createElement('a');
+  a.href = url; a.download = f.name; a.click();
+}
+</script>
 </body>
 </html>
